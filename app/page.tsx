@@ -1,7 +1,7 @@
-import Image from "next/image";
-
-export default function Home() {
+const Page = () => {
   return (
+    <main>first</main>
+  )
     <main>
       <div>
 
@@ -334,3 +334,5 @@ export default function Home() {
     </main>
   );
 }
+
+export default Page
