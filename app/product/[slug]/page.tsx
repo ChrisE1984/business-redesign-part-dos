@@ -27,8 +27,6 @@ export default async function ProductPage({
   if (!categoryInfo) {
     notFound();
   }
-
-  // Fill up to 3 related items: same category first, then other categories
   const sameCategory = products.filter(
     (item) =>
       item.categorySlug === product.categorySlug && item.id !== product.id,
@@ -42,28 +40,7 @@ export default async function ProductPage({
   return (
     <main className="min-h-screen bg-[#F6F3EE] text-neutral-900">
       <div className="mx-auto max-w-[1440px] px-6 py-10 md:px-16 md:py-14">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wide text-neutral-500"
-        >
-          <Link href="/" className="hover:text-neutral-900">
-            Home
-          </Link>
-          <span>/</span>
-          <Link
-            href={`/#${product.categorySlug}`}
-            className="hover:text-neutral-900"
-          >
-            {categoryInfo.name}
-          </Link>
-          <span>/</span>
-          <span className="text-neutral-900">{product.name}</span>
-        </nav>
-
-        {/* Split Product Detail */}
         <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Image Frame */}
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm lg:col-span-7">
             <Image
               src={product.image.src}
@@ -75,14 +52,10 @@ export default async function ProductPage({
             />
           </div>
 
-          {/* Info & Actions */}
           <div className="flex flex-col lg:col-span-5 lg:pt-2">
-            <Link
-              href={`/#${product.categorySlug}`}
-              className="text-xs font-bold uppercase tracking-wider text-[#C82333] hover:underline"
-            >
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C82333]">
               {categoryInfo.name}
-            </Link>
+            </p>
 
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
               {product.name}
@@ -139,7 +112,6 @@ export default async function ProductPage({
           </div>
         </section>
 
-        {/* Related Products Row ("More Magic" / category-aware) */}
         <section className="mt-16 border-t border-neutral-300/70 pt-12">
           <div className="mb-6 flex items-baseline justify-between gap-4">
             <h2 className="text-2xl font-bold uppercase tracking-wide text-neutral-900">

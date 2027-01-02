@@ -5,7 +5,7 @@ import EventCard from '@/components/EventCard';
 export default function EventsPage() {
   return (
     <main className="min-h-screen bg-[#F6F3EE] text-neutral-900">
-      {/* Container 1: Dark Header / Hero */}
+      
       <section className="bg-[#181818] text-white">
         <div className="mx-auto max-w-[1440px] px-6 py-16 md:px-16">
           <h1 className="text-4xl font-bold tracking-wide uppercase">Events</h1>
@@ -15,7 +15,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Container 2: Weekly Schedule Grid */}
+      
       <section className="mx-auto max-w-[1440px] px-6 py-12 md:px-16">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((event) => (
@@ -24,7 +24,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Container 4: Sell Your Games Split CTA */}
+     
       <section className="mx-auto max-w-[1440px] px-6 py-16 md:px-16">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
           <div>
@@ -50,7 +50,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Container 5: Questions Red Banner */}
+     
       <section className="bg-[#C82333] text-white">
         <div className="mx-auto max-w-[1440px] px-6 py-10 md:px-16">
           <h2 className="text-xl font-bold uppercase">Questions About an Event?</h2>
